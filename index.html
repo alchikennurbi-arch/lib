@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body
+    style="
+      display: flex;
+      background-color: black;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    "
+  >
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(239, 239, 255);
+        width: 500px;
+      "
+      class="container"
+    >
+      <h1 style="color: rgb(6, 6, 60); text-align: center">
+        ROMAN NUMERAL CONVERTER
+      </h1>
+      <div
+        class="child1"
+        style="
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-direction: column;
+          gap: 10px;
+          padding: 20px;
+          color: white;
+          background-color: rgb(6, 6, 60);
+          width: 280px;
+        "
+      >
+        <h4>Enter a Number:</h4>
+        <input
+          id="input"
+          style="
+            color: white;
+            padding: 15px;
+            width: 230px;
+            border-bottom-color: blue;
+            background-color: rgb(32, 32, 66);
+            border-right-color: blue;
+          "
+          type="text"
+          placeholder="write"
+        />
+        <button
+          id="button"
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            background-color: rgb(255, 200, 0);
+            color: rgb(6, 6, 60);
+            margin-top: 10px;
+            padding: 15px;
+            width: 270px;
+            border: none;
+          "
+        >
+          Convert
+        </button>
+      </div>
+
+      <div
+        id="size"
+        style="
+          background-color: rgb(6, 6, 60);
+          width: 280px;
+          padding: 20px;
+          margin-top: 20px;
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        "
+        class="child2"
+      >
+        LXXXX
+      </div>
+    </div>
+    <script>
+      const button = document.getElementById("button");
+
+      button.addEventListener("click", convert);
+
+      function convert() {
+        const num = parseInt(document.getElementById("input").value);
+        const resultD = document.getElementById("size");
+
+        if (isNaN(num) || num < 1 || num > 3999) {
+          resultD.innerText = "Invalid number";
+          return;
+        }
+        const romans = [
+          ["M", 1000],
+          ["CM", 900],
+          ["D", 500],
+          ["CD", 400],
+          ["C", 100],
+          ["XC", 90],
+          ["L", 50],
+          ["XL", 40],
+          ["X", 10],
+          ["IX", 9],
+          ["V", 5],
+          ["IV", 4],
+          ["I", 1],
+        ];
+
+        let n = num;
+        let result = "";
+
+        for (const [sym, val] of romans) {
+          while (n >= val) {
+            result += sym;
+            n -= val;
+          }
+        }
+        resultD.innerText = result;
+      }
+    </script>
+  </body>
+</html>
